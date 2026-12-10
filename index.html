@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logesh Kumar B Portfolio</title>
+<meta name="description" content="Personal data analyst portfolio for Logesh Kumar B. Shows five Power BI style analytics projects (sales, HR attrition, student performance, e-commerce, personal expenses) with charts built from the underlying datasets, plus skills, experience and contact details. Resume website, analytics case studies.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: single column report. Big name, then project case studies each as KPI row + chart panels + findings. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#14202e; --ink2:#4d5d70; --line:#dde3ea;
+  --accent:#257de0; --accent-ink:#ffffff; --bar:#c2d3e8; --soft:#e8f0fb; --good:#0a7a3a;
+  --display:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1620; --surface:#17212d; --ink:#e9eef5; --ink2:#9fb0c4; --line:#27364a;
+  --accent:#338ced; --accent-ink:#06121f; --bar:#34475f; --soft:#1b2d44; --good:#3fc57a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1620; --surface:#17212d; --ink:#e9eef5; --ink2:#9fb0c4; --line:#27364a;
+  --accent:#338ced; --accent-ink:#06121f; --bar:#34475f; --soft:#1b2d44; --good:#3fc57a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);padding-inline:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+.nav{display:flex;gap:20px;flex-wrap:wrap;padding-block:20px;font-size:14px;font-weight:500}
+.nav a{color:var(--ink2);text-decoration:none}.nav a:hover{color:var(--accent)}
+.nav .me{color:var(--ink);font-family:var(--display);font-weight:600;margin-right:auto}
+.hero{padding-block:48px 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(44px,8vw,88px);font-weight:700;letter-spacing:-.03em}
+.lede{font-size:18px;color:var(--ink2);max-width:58ch;margin:24px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{font:500 15px var(--body);padding:11px 18px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 20px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.fact:last-child{border:0}.fact b{font:600 22px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+section{padding-block:56px;border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em}
+.sec-h p{margin:0;color:var(--ink2);max-width:52ch;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skill h3{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);margin-bottom:28px}
+.proj-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.proj-h h3{font-size:clamp(24px,3.4vw,32px);font-weight:600}
+.proj-h .sub{color:var(--ink2);font-size:15px;margin:6px 0 0;max-width:60ch}
+.tag{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--bg);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi b{display:block;font:600 clamp(22px,3vw,28px)/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi span{font-size:13px;color:var(--ink2)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.panel{min-width:0}
+.panel h4{margin:0 0 4px;font:600 15px var(--body)}
+.panel .cap{margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.find{margin:26px 0 0;padding:16px 18px;background:var(--soft);border-radius:10px;font-size:15px}
+.find b{font-family:var(--display)}
+.find ul{margin:8px 0 0;padding-left:20px}.find li{margin:4px 0}
+.stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+/* charts */
+.hb{display:grid;gap:7px}
+.hb .r{display:grid;grid-template-columns:minmax(80px,28%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.hb .r span.n{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .trk{height:16px}
+.hb .bar{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.hb .r.hi .bar{background:var(--accent)}
+.hb .v{font-variant-numeric:tabular-nums;font-weight:500;min-width:52px;text-align:right}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,1.2%,10px);height:190px;border-bottom:1px solid var(--line);padding-top:22px}
+.cols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;position:relative}
+.cols .bar{width:100%;background:var(--bar);border-radius:4px 4px 0 0}
+.cols .c.hi .bar{background:var(--accent)}
+.cols .lv{font-size:11px;font-variant-numeric:tabular-nums;font-weight:600;margin-bottom:3px;white-space:nowrap}
+.xl{display:flex;gap:clamp(3px,1.2%,10px);font-size:11.5px;color:var(--ink2);margin-top:6px}
+.xl span{flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis}
+[data-tip]{cursor:default}
+.c:hover .bar,.r:hover .bar{filter:brightness(.92)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 10px;border-radius:6px;opacity:0;transition:opacity .08s;max-width:240px}
+.ring{display:flex;align-items:center;gap:18px}
+.ring svg{flex:none}
+.ring p{margin:0;font-size:14px;color:var(--ink2)}
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border:0}
+.job .when{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.job h3{font-size:20px;margin-bottom:2px}.job .org{color:var(--ink2);font-size:15px;margin-bottom:8px}
+.job ul{margin:0;padding-left:20px;font-size:15px}.job li{margin:4px 0}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.edu div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.edu b{font-family:var(--display);display:block;font-size:17px}.edu span{font-size:14px;color:var(--ink2)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact .box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.contact .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.contact .val{font:500 18px var(--display);margin:6px 0 12px;overflow-wrap:anywhere;user-select:all}
+footer{padding-block:32px 48px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px}.job{grid-template-columns:1fr;gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+ <nav class="nav"><span class="me">Logesh Kumar B</span><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+
+ <header class="hero">
+  <div>
+   <div class="eyebrow">Data Analyst</div>
+   <h1>Logesh Kumar B</h1>
+   <p class="lede">I build dashboards, PivotTable reports and control charts that turn raw data into decisions for management. Advanced Excel, SQL, Python and Power BI, backed by accuracy, root cause analysis and clear documentation.</p>
+   <div class="cta"><a class="btn pri" href="#projects">See the projects</a><a class="btn" href="https://linkedin.com/in/logeshkumar2211" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <div class="facts" aria-label="At a glance">
+   <div class="fact"><span>Dashboard projects</span><b>5</b></div>
+   <div class="fact"><span>Records analysed (after cleaning)</span><b>50,000</b></div>
+   <div class="fact"><span>Duplicate rows removed</span><b>1,000</b></div>
+   <div class="fact"><span>Toolkit</span><b style="font-size:16px;text-align:right">Excel · SQL · Python · Power BI</b></div>
+  </div>
+ </header>
+
+ <section id="projects">
+  <div class="sec-h"><h2>Power BI Business Analytics</h2><p>Five end-to-end dashboards on 10,000-record practice datasets. Each file had 200 duplicate rows; I removed them in Power Query and checked row counts before and after. Charts below are rebuilt from the cleaned data.</p></div>
+  <div id="projects-list"></div>
+ </section>
+
+ <section id="skills">
+  <div class="sec-h"><h2>Skills</h2></div>
+  <div class="skills">
+   <div class="skill"><h3>Advanced Excel</h3><div class="chips"><span class="chip">Power Query</span><span class="chip">PivotTables</span><span class="chip">XLOOKUP</span><span class="chip">Dashboards</span></div></div>
+   <div class="skill"><h3>SQL</h3><div class="chips"><span class="chip">Joins</span><span class="chip">CTEs</span><span class="chip">Window Functions</span><span class="chip">Subqueries</span></div></div>
+   <div class="skill"><h3>Python</h3><div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Matplotlib</span></div></div>
+   <div class="skill"><h3>Power BI</h3><div class="chips"><span class="chip">DAX</span><span class="chip">Data Modelling</span><span class="chip">Interactive Dashboards</span></div></div>
+   <div class="skill"><h3>MIS &amp; Reporting</h3><div class="chips"><span class="chip">Control Charts</span><span class="chip">Data Validation</span><span class="chip">Root Cause Analysis</span><span class="chip">SLA Tracking</span></div></div>
+   <div class="skill"><h3>Working style</h3><div class="chips"><span class="chip">Attention to Detail</span><span class="chip">Time Management</span><span class="chip">Communication</span></div></div>
+  </div>
+ </section>
+
+ <section id="experience">
+  <div class="sec-h"><h2>Experience</h2><p>MIS and reporting in manufacturing quality, then US client operations.</p></div>
+  <div class="tl">
+   <div class="job"><div class="when">Jul 2025 – Jul 2026</div><div><h3>Business Operations Analyst, US Client Operations</h3><div class="org">Sun Data Tech</div><ul>
+     <li>Ran end-to-end back-office operations for US-based clients.</li>
+     <li>Produced weekly and monthly Excel reports for client business reviews.</li>
+     <li>Tracked and resolved service tickets and orders in a high-volume queue, meeting SLA targets.</li>
+     <li>Managed the store-not-open escalation process with regional managers, and troubleshot offline IP cameras remotely to cut store downtime.</li></ul></div></div>
+   <div class="job"><div class="when">Jan 2025 – Sep 2025</div><div><h3>Associate (MIS &amp; Reporting)</h3><div class="org">Omnex Quality Academy Pvt Ltd</div><ul>
+     <li>Recorded and maintained Quality data for axle housing components compiling daily, weekly, and monthly reports for management review.</li>
+     <li>Verified measurement data from micrometres, vernier callipers, bore gauges, and height gauges against engineering drawings, GD&amp;T, and Control Plan before it entered reports.</li>
+     <li>Compiled inspection records into Excel Sheets to support quality review and dispatch decisions.</li>
+     <li>Reported defect trends to managers, enabling timely corrective action and preventing recurrence of quality issues.</li></ul></div></div>
+   <div class="job"><div class="when">Dec 2021 – Dec 2023</div><div><h3>Executive, MIS &amp; Reporting</h3><div class="org">Renault Nissan Automotive India Pvt Ltd</div><ul>
+     <li>Maintained and validated quality data in Excel, keeping inspection records accurate and consistent for daily and monthly reporting.</li>
+     <li>Built control charts and management dashboards summarizing quality metrics for review meetings and decision-making.</li>
+     <li>Collected and compiled data from CMM, roughness tester and contour equipment to track dimensional and surface quality trends across powertrain components.</li>
+     <li>Digitalized Kaizen check sheets, replacing manual tracking with a digital format that improved tracking efficiency and cut manual reporting time.</li></ul></div></div>
+  </div>
+  <div class="edu">
+   <div><b>B.E. Mechanical Engineering</b><span>Adhiparasakthi Engineering College · 2017 – 2021 · CGPA 7.9</span></div>
+   <div><b>Data Analytics Certification</b><span>TechNG · Dec 2026 · data cleaning, analysis and visualization with Excel, SQL, Python and Power BI</span></div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="sec-h"><h2>Contact</h2><p>Open to data analyst roles.</p></div>
+  <div class="contact">
+   <div class="box"><div class="k">Email</div><div class="val" id="em">logeshbkumar99@gmail.com</div><button class="btn" id="cp" type="button">Copy email</button></div>
+   <div class="box"><div class="k">Phone</div><div class="val">+91 9092020884</div></div>
+   <div class="box"><div class="k">LinkedIn</div><div class="val">linkedin.com/in/logeshkumar2211</div><a class="btn" href="https://linkedin.com/in/logeshkumar2211" target="_blank" rel="noopener">Open profile</a></div>
+  </div>
+ </section>
+ <footer>Project datasets are generated practice data modelled on public Kaggle and UCI datasets. Figures on this page are recomputed from the de-duplicated files.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D={"sales":{"rows":10000,"sales":462196184.48,"profit":76004585.21000001,"orders":10000,"cust":1993,"qty":29665,"monthly":[3.609,3.469,4.016,3.703,3.804,4.159,3.994,3.847,3.932,3.824,3.755,4.107],"product":[["Laptop",20.1],["Tablet",9.31],["Mobile",7.82],["Monitor",4.95],["Smartwatch",2.5],["Headphones",1.01],["Keyboard",0.51]],"region":[["North",11.87],["South",11.57],["West",11.52],["East",11.26]],"catprofit":[["Accessories",3.9],["Electronics",3.7]]},"hr":{"rows":10000,"attr":18.17,"tenure":15.0112,"inc":98610.5448,"left":1817,"dept":[["Operations",20.02],["IT",19.55],["Sales",18.52],["Human Resources",17.31],["Finance",17.13],["Research & Development",16.45]],"role":[["Developer",18.69],["Analyst",18.61],["Scientist",18.41],["HR Specialist",18.17],["Technician",18.04],["Manager",17.8],["Executive",17.47]],"sat":[["Low",18.87],["Medium",17.94],["High",17.71]],"deptn":[["Sales",1722],["Human Resources",1693],["Operations",1673],["Finance",1670],["IT",1637],["Research & Development",1605]]},"stu":{"rows":10000,"pass_":93.32000000000001,"avg":60.242430000000006,"low":48.82,"subj":[["Math",60.23],["Reading",60.31],["Writing",60.19]],"cls":[["A",59.85],["B",59.9],["C",60.58],["D",60.44],["E",60.43]],"att":[["Below 75%",93.69,4882],["75-84%",93.26,1944],["85%+",92.79,3174]],"hist":[["0s",0],["20s",92],["30s",576],["40s",1625],["50s",2580],["60s",2647],["70s",1712],["80s",674],["90s",94]]},"eco":{"rows":10000,"rev":1078432,"cust":4330,"aov":107.8432,"orders":10000,"prod":[["Jacket",229.9],["Smartwatch",190.2],["Shoes",162.4],["Watch",147.8],["Headphones",104.2],["Backpack",83.3],["T-Shirt",56.1],["Bottle",40.8],["Book",36.8],["Phone Case",27.0]],"country":[["Italy",115.0],["Spain",114.4],["India",109.5],["USA",106.9],["United Kingdom",106.8],["Canada",106.8],["Germany",106.7],["Netherlands",105.7],["Australia",104.4],["France",102.3]],"monthly":[95.9,84.0,93.5,85.6,91.3,89.4,87.3,93.8,79.9,94.2,91.1,92.6]},"exp":{"rows":10000,"total":41134401,"cat":[["Rent",40.8],["Education",16.1],["Shopping",12.1],["Healthcare",10.6],["Bills",7.8],["Entertainment",6.7],["Food",4.2],["Transport",1.8]],"pay":[["Card",2543],["UPI",2523],["Net Banking",2484],["Cash",2450]],"monthly":[34.83,30.82,37.25,35.95,35.25,34.95,33.0,35.43,31.34,33.72,34.39,34.4]}};
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=n=>n.toLocaleString('en-IN',{maximumFractionDigits:1,minimumFractionDigits:1});
+const f0=n=>Math.round(n).toLocaleString('en-IN');
+function hbar(rows,o={}){ // rows [[name,val]], o.fmt, o.hi (index list)
+  const max=Math.max(...rows.map(r=>r[1])), hi=o.hi??[0];
+  return `<div class="hb">`+rows.map((r,i)=>`<div class="r ${hi.includes(i)?'hi':''}" data-tip="${esc(r[0])}: ${esc(o.fmt(r[1]))}"><span class="n">${esc(r[0])}</span><div class="trk"><div class="bar" style="width:${(r[1]/max*100).toFixed(1)}%"></div></div><span class="v">${esc(o.fmt(r[1]))}</span></div>`).join('')+`</div>`;
+}
+function cols(labels,vals,o={}){ // bars from zero; label shown on highlighted
+  const max=Math.max(...vals), hi=o.hi??[];
+  const bars=vals.map((v,i)=>`<div class="c ${hi.includes(i)?'hi':''}" data-tip="${esc(labels[i])}: ${esc(o.fmt(v))}">${hi.includes(i)||o.all?`<span class="lv">${esc((o.lfmt||o.fmt)(v))}</span>`:''}<div class="bar" style="height:${(v/max*100*0.84).toFixed(1)}%"></div></div>`).join('');
+  return `<div class="cols">${bars}</div><div class="xl">${labels.map(l=>`<span>${esc(l)}</span>`).join('')}</div>`;
+}
+function ring(p,label){
+  const r=34,c=2*Math.PI*r;
+  return `<div class="ring"><svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="${p.toFixed(1)}% ${esc(label)}"><circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--bar)" stroke-width="10"/><circle cx="46" cy="46" r="${r}" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 46 46)"/><text x="46" y="52" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="600" font-size="18" fill="var(--ink)">${p.toFixed(1)}%</text></svg><p>${esc(label)}</p></div>`;
+}
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const peak=a=>a.indexOf(Math.max(...a));
+const S=D.sales,H=D.hr,T=D.stu,E=D.eco,X=D.exp;
+const P=[
+{t:'Sales Analysis',sub:`Orders, revenue and profit across ${f0(S.orders)} orders from ${f0(S.cust)} customers.`,tools:['Power BI','DAX','Power Query'],
+ k:[['₹'+f1(S.sales/1e7)+' Cr','Total sales'],['₹'+f1(S.profit/1e7)+' Cr','Total profit'],[f0(S.orders),'Orders'],[f0(S.cust),'Customers'],[f0(S.qty),'Units sold']],
+ panels:[
+  ['Monthly sales, 2025','₹ Cr. June is the peak month.',cols(M,S.monthly,{fmt:v=>'₹'+v.toFixed(2)+' Cr',hi:[peak(S.monthly)]})],
+  ['Sales by product','₹ Cr',hbar(S.product,{fmt:v=>'₹'+v.toFixed(2)+' Cr'})],
+  ['Sales by region','₹ Cr. The four regions sit within 5% of each other.',hbar(S.region,{fmt:v=>'₹'+v.toFixed(2)+' Cr'})]],
+ f:[`Laptop is the top product at ₹${S.product[0][1].toFixed(1)} Cr, about ${(S.product[0][1]/(S.sales/1e7)*100).toFixed(0)}% of all sales.`,`North leads regions at ₹${S.region[0][1].toFixed(2)} Cr; June 2025 is the best month at ₹${Math.max(...S.monthly).toFixed(2)} Cr.`,`Accessories is the most profitable category at ₹${S.catprofit[0][1].toFixed(2)} Cr.`]},
+{t:'HR Analytics',sub:`Attrition, tenure and income for ${f0(H.rows)} employees across six departments.`,tools:['Power BI','DAX','Excel'],
+ k:[[f0(H.rows),'Employees'],[H.attr.toFixed(2)+'%','Attrition rate'],[f0(H.left),'Employees left'],[H.tenure.toFixed(1)+' yrs','Average tenure'],['₹'+f0(H.inc),'Avg monthly income']],
+ panels:[
+  ['Attrition rate by department','% of employees who left. Operations is highest.',hbar(H.dept,{fmt:v=>v.toFixed(2)+'%'})],
+  ['Overall attrition','',ring(H.attr,'of employees have left the company (1,817 of 10,000)')+`<div style="height:18px"></div>`+hbar(H.sat.map(r=>[r[0]+' satisfaction',r[1]]),{fmt:v=>v.toFixed(2)+'%',hi:[0]})]],
+ f:[`Operations has the highest attrition at ${H.dept[0][1].toFixed(2)}%; Research &amp; Development has the lowest at ${H.dept[H.dept.length-1][1].toFixed(2)}%.`,`Employees with low job satisfaction leave slightly more often (${H.sat[0][1].toFixed(2)}% vs ${H.sat[2][1].toFixed(2)}% for high), a small gap worth watching.`]},
+{t:'Student Performance',sub:`Scores, pass rates and attendance for ${f0(T.rows)} students in five classes.`,tools:['Power BI','DAX','Excel'],
+ k:[[f0(T.rows),'Students'],[T.pass_.toFixed(1)+'%','Pass rate'],[T.avg.toFixed(2),'Average score'],[T.low.toFixed(1)+'%','Below 75% attendance']],
+ panels:[
+  ['Average score distribution','Students per 10-point band.',cols(T.hist.slice(1).map(r=>r[0]),T.hist.slice(1).map(r=>r[1]),{fmt:v=>f0(v)+' students',lfmt:f0,hi:[T.hist.slice(1).map(r=>r[1]).indexOf(Math.max(...T.hist.map(r=>r[1])))],all:true})],
+  ['Pass rate by attendance band','% of students who passed.',hbar(T.att.map(r=>[r[0]+' ('+f0(r[2])+')',r[1]]),{fmt:v=>v.toFixed(1)+'%',hi:[0]})]],
+ f:[`${T.low.toFixed(1)}% of students attend under 75% of classes, a risk flag for intervention.`,`Pass rate is flat across attendance bands (${T.att[0][1].toFixed(1)}% to ${T.att[2][1].toFixed(1)}%), so attendance alone does not explain results in this data.`,`Math, Reading and Writing averages are almost identical (${T.subj.map(s=>s[1].toFixed(1)).join(' / ')}).`]},
+{t:'E-commerce Analysis',sub:`Revenue, customers and order value across ${f0(E.orders)} invoices in ten countries.`,tools:['Power BI','DAX','Power Query'],
+ k:[['₹'+f1(E.rev/1e5)+' L','Total revenue'],[f0(E.cust),'Unique customers'],['₹'+E.aov.toFixed(2),'Avg order value'],[f0(E.orders),'Invoices']],
+ panels:[
+  ['Revenue by product','₹ thousand',hbar(E.prod,{fmt:v=>'₹'+f1(v)+'K'})],
+  ['Revenue by country','₹ thousand. Italy and Spain lead.',hbar(E.country,{fmt:v=>'₹'+f1(v)+'K'})]],
+ f:[`Jacket is the top product at ₹${E.prod[0][1].toFixed(0)}K, ahead of Smartwatch (₹${E.prod[1][1].toFixed(0)}K).`,`Italy is the top country at ₹${E.country[0][1].toFixed(0)}K, but all ten countries are within ${((E.country[0][1]/E.country[9][1]-1)*100).toFixed(0)}% of each other.`]},
+{t:'Personal Expense Tracker',sub:`Where ₹${(X.total/1e7).toFixed(2)} Cr of spending went, by category, month and payment mode.`,tools:['Power BI','DAX','Excel'],
+ k:[['₹'+(X.total/1e7).toFixed(2)+' Cr','Total spending'],[X.cat[0][1].toFixed(0)+'%','Rent share'],[X.pay[0][0],'Most-used payment mode'],[M[peak(X.monthly)],'Peak spending month']],
+ panels:[
+  ['Spending by category','% of total spend. Rent is the largest.',hbar(X.cat,{fmt:v=>v.toFixed(1)+'%'})],
+  ['Monthly spending, 2025','₹ lakh. March is the peak.',cols(M,X.monthly,{fmt:v=>'₹'+v.toFixed(1)+' L',hi:[peak(X.monthly)]})],
+  ['Transactions by payment mode','Count of transactions. The four modes are used almost equally.',hbar(X.pay,{fmt:v=>f0(v)})]],
+ f:[`Rent takes about ${X.cat[0][1].toFixed(0)}% of spending; Education (${X.cat[1][1].toFixed(0)}%) and Shopping (${X.cat[2][1].toFixed(0)}%) follow.`,`${X.pay[0][0]} is the most-used payment mode (${f0(X.pay[0][1])} transactions), narrowly ahead of ${X.pay[1][0]}.`]}
+];
+const list=document.getElementById('projects-list');
+P.forEach((p,i)=>{
+ list.appendChild($(`<article class="proj"><div class="proj-h"><div><h3>${esc(p.t)}</h3><p class="sub">${p.sub}</p></div><span class="tag">Project ${i+1} of 5</span></div>
+ <div class="kpis">${p.k.map(k=>`<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+ <div class="panels">${p.panels.map(q=>`<div class="panel"><h4>${esc(q[0])}</h4><p class="cap">${esc(q[1])}</p>${q[2]}</div>`).join('')}</div>
+ <div class="find"><b>What I found</b><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="stack">${p.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></article>`));
+});
+// tooltip
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
+ tip.textContent=t.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16)+'px'});
+document.addEventListener('mouseleave',()=>tip.style.opacity=0);
+// copy
+document.getElementById('cp').addEventListener('click',async e=>{
+ const b=e.currentTarget,t=document.getElementById('em');
+ try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press copy'}
+ setTimeout(()=>b.textContent='Copy email',1800)});
+</script>
+
+</body>
+</html>
